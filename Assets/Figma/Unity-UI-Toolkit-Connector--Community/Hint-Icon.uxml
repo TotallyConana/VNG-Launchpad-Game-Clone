@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Hint-Icon.uss" />
+    <ui:VisualElement style="width: 48px; height: 72px; flex-shrink: 0;">
+        <ui:VisualElement style="width: 30px; height: 22px; position: absolute; left: 9px; top: 50px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-498dfa8bfeaf06b2af23e6b8fddcfd43-190.svg?fileID=7388822144124034973&amp;guid=59bec4d9ea09ee74995166b53db8e05f&amp;type=3#img-498dfa8bfeaf06b2af23e6b8fddcfd43-190&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        <ui:VisualElement style="width: 48px; height: 50px; position: absolute; left: 0px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-b2d23ec0d46987fe99c482ff93e2002b-405.svg?fileID=7388822144124034973&amp;guid=8a448d19879ebac408ddcf1064882579&amp;type=3#img-b2d23ec0d46987fe99c482ff93e2002b-405&quot;); -unity-background-scale-mode: scale-to-fit;" />
+    </ui:VisualElement>
+</ui:UXML>

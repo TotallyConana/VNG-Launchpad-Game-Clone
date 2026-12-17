@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Vector-12.uss" />
+    <ui:VisualElement style="width: 14px; height: 0px; -unity-background-image-tint-color: #FFF; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155.svg?fileID=7388822144124034973&amp;guid=669a778d1a035be4ebef698f9414646e&amp;type=3#img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155&quot;); -unity-background-scale-mode: scale-to-fit; flex-shrink: 0;" />
+</ui:UXML>

@@ -1,0 +1,1578 @@
+{
+    "schemaVersion": 1,
+    "fileName": "Unity UI Toolkit Connector (Community)",
+    "fileId": "aa836b545179e198d6437e7bc20c68bb",
+    "tokens": [],
+    "screens": [
+        {
+            "kind": "",
+            "assetName": "Normal-Heart",
+            "rootNodeId": "7:23",
+            "contentHash": "5443c040104c8f0c",
+            "generated": [
+                "images/img-a5b4a0b08c66fd3f0fc2540e43ef11db-276.svg",
+                "Normal-Heart.uss",
+                "Normal-Heart.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "7:23",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Normal-Heart",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "100px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "83px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-a5b4a0b08c66fd3f0fc2540e43ef11db-276.svg?fileID=7388822144124034973&guid=67edd12e9903cc64cadfd41d3c0a0b11&type=3#img-a5b4a0b08c66fd3f0fc2540e43ef11db-276\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Dead-Heart",
+            "rootNodeId": "7:43",
+            "contentHash": "583df732fefa5b25",
+            "generated": [
+                "images/img-e282cdd303d79d7a38f61ec1b31fb71e-231.svg",
+                "images/img-6d7c25e63091203a4d3927c7447687a7-240.svg",
+                "Dead-Heart.uss",
+                "Dead-Heart.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "7:43",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Dead-Heart",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "139.778px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "105px"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "7:33",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Dead-Heart",
+                    "path": "1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -866.1561279296875,
+                    "placementOffsetY": 318.0,
+                    "isGroup": false,
+                    "innerW": 139.77810668945313,
+                    "innerH": 105.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "49.829px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "83.049px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-e282cdd303d79d7a38f61ec1b31fb71e-231.svg?fileID=7388822144124034973&guid=b5bb3d7e12d929b48b620fc9387a0f63&type=3#img-e282cdd303d79d7a38f61ec1b31fb71e-231\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "7:34",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Dead-Heart",
+                    "path": "1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -866.1561279296875,
+                    "placementOffsetY": 318.0,
+                    "isGroup": false,
+                    "innerW": 139.77810668945313,
+                    "innerH": 105.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 155.61534118652344,
+                    "turnByBox": true,
+                    "turnW": 50.02289962768555,
+                    "turnH": 85.31379699707031,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": true,
+                    "turnA": -0.9107999801635742,
+                    "turnB": -0.41290000081062317,
+                    "turnC": -0.41290000081062317,
+                    "turnD": 0.9107999801635742,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "80.785px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "98.356px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "59px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "7px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-6d7c25e63091203a4d3927c7447687a7-240.svg?fileID=7388822144124034973&guid=8fb9e5a21a9d049448cc218286b98b57&type=3#img-6d7c25e63091203a4d3927c7447687a7-240\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Hint-Icon",
+            "rootNodeId": "8:5",
+            "contentHash": "e3a97484fc12faaf",
+            "generated": [
+                "images/img-498dfa8bfeaf06b2af23e6b8fddcfd43-190.svg",
+                "images/img-b2d23ec0d46987fe99c482ff93e2002b-405.svg",
+                "Hint-Icon.uss",
+                "Hint-Icon.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:5",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Hint-Icon",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "48px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "72px"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "7:48",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Hint-Icon",
+                    "path": "1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -1136.0,
+                    "placementOffsetY": 324.0,
+                    "isGroup": false,
+                    "innerW": 48.0,
+                    "innerH": 72.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "30px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "22px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "9px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "50px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-498dfa8bfeaf06b2af23e6b8fddcfd43-190.svg?fileID=7388822144124034973&guid=59bec4d9ea09ee74995166b53db8e05f&type=3#img-498dfa8bfeaf06b2af23e6b8fddcfd43-190\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "7:49",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Hint-Icon",
+                    "path": "1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -1136.0,
+                    "placementOffsetY": 324.0,
+                    "isGroup": false,
+                    "innerW": 48.0,
+                    "innerH": 72.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "48px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "50px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-b2d23ec0d46987fe99c482ff93e2002b-405.svg?fileID=7388822144124034973&guid=8a448d19879ebac408ddcf1064882579&type=3#img-b2d23ec0d46987fe99c482ff93e2002b-405\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Retry-button",
+            "rootNodeId": "8:6",
+            "contentHash": "400db8c86e02cb6a",
+            "generated": [
+                "images/img-d8396fd6cb9ca2b61138c9d7d38cae71-212.svg",
+                "images/img-6d13b24ebabd17dbc05eecb899bdd42a-200.svg",
+                "Retry-button.uss",
+                "Retry-button.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:6",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Retry-button",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "66px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "66px"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "8:2",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Retry-button",
+                    "path": "1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -1275.5,
+                    "placementOffsetY": 330.5,
+                    "isGroup": false,
+                    "innerW": 66.0,
+                    "innerH": 66.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "66px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "66px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-d8396fd6cb9ca2b61138c9d7d38cae71-212.svg?fileID=7388822144124034973&guid=500f7b584a30fa144a440f1660bf51c7&type=3#img-d8396fd6cb9ca2b61138c9d7d38cae71-212\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "8:3",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Retry-button",
+                    "path": "1/2",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -1275.5,
+                    "placementOffsetY": 330.5,
+                    "isGroup": false,
+                    "innerW": 66.0,
+                    "innerH": 66.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "15px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "15px"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "18px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-6d13b24ebabd17dbc05eecb899bdd42a-200.svg?fileID=7388822144124034973&guid=da0d64aabbf9b154285988835c0e44ca&type=3#img-6d13b24ebabd17dbc05eecb899bdd42a-200\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Quit-button",
+            "rootNodeId": "8:7",
+            "contentHash": "194fb64dc77bb46b",
+            "generated": [
+                "images/img-9d327476a51521b6e7a24775e6163968-212.svg",
+                "Quit-button.uss",
+                "Quit-button.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:7",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Quit-button",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": true,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": false,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "60.5px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "60.5px"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                },
+                {
+                    "figmaNodeId": "8:4",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Quit-button",
+                    "path": "1/1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": -1389.5,
+                    "placementOffsetY": 327.0,
+                    "isGroup": false,
+                    "innerW": 60.5,
+                    "innerH": 60.5,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "60.5px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "60.5px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "position",
+                            "v": "absolute"
+                        },
+                        {
+                            "k": "left",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "top",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-9d327476a51521b6e7a24775e6163968-212.svg?fileID=7388822144124034973&guid=3efa4ea7fba82634e82867d1a1c1cff9&type=3#img-9d327476a51521b6e7a24775e6163968-212\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Vector-9",
+            "rootNodeId": "8:8",
+            "contentHash": "95282358d015aacb",
+            "generated": [
+                "images/img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155.svg",
+                "Vector-9.uss",
+                "Vector-9.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:8",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Vector-9",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "14px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155.svg?fileID=7388822144124034973&guid=669a778d1a035be4ebef698f9414646e&type=3#img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Vector-10",
+            "rootNodeId": "8:9",
+            "contentHash": "4cf68e03e16468b7",
+            "generated": [
+                "images/img-648f72f106a99065bdafe330ae5001c7-180.svg",
+                "Vector-10.uss",
+                "Vector-10.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:9",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Vector-10",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 45.00010299682617,
+                    "turnByBox": true,
+                    "turnW": 14.0,
+                    "turnH": 0.0,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-648f72f106a99065bdafe330ae5001c7-180.svg?fileID=7388822144124034973&guid=813fbf8e88dc0ae4faea4f8c41fe9f46&type=3#img-648f72f106a99065bdafe330ae5001c7-180\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Vector-11",
+            "rootNodeId": "8:11",
+            "contentHash": "178d7ee7190b46e5",
+            "generated": [
+                "images/img-136b18a2107b0a5690b7a07a5c88bd98-180.svg",
+                "Vector-11.uss",
+                "Vector-11.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:11",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Vector-11",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": -45.00010299682617,
+                    "turnByBox": true,
+                    "turnW": 14.0,
+                    "turnH": 0.0,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-136b18a2107b0a5690b7a07a5c88bd98-180.svg?fileID=7388822144124034973&guid=5ede1f629a50b6645bb86fdf620fd25b&type=3#img-136b18a2107b0a5690b7a07a5c88bd98-180\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Vector-12",
+            "rootNodeId": "8:12",
+            "contentHash": "973122c62156a549",
+            "generated": [
+                "images/img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155.svg",
+                "Vector-12.uss",
+                "Vector-12.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:12",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Vector-12",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 0.0,
+                    "turnByBox": false,
+                    "turnW": 0.0,
+                    "turnH": 0.0,
+                    "turnFixed": false,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": false,
+                    "turnA": 0.0,
+                    "turnB": 0.0,
+                    "turnC": 0.0,
+                    "turnD": 0.0,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "14px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "0px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155.svg?fileID=7388822144124034973&guid=669a778d1a035be4ebef698f9414646e&type=3#img-e4596f0fb4fb2f6f5952eb71faf2c6ab-155\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Vector-13",
+            "rootNodeId": "8:13",
+            "contentHash": "13491c262be03ab6",
+            "generated": [
+                "images/img-136b18a2107b0a5690b7a07a5c88bd98-180.svg",
+                "Vector-13.uss",
+                "Vector-13.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:13",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Vector-13",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": -45.00010299682617,
+                    "turnByBox": true,
+                    "turnW": 14.0,
+                    "turnH": 0.0,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": true,
+                    "turnA": 0.707099974155426,
+                    "turnB": 0.707099974155426,
+                    "turnC": 0.707099974155426,
+                    "turnD": -0.707099974155426,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-136b18a2107b0a5690b7a07a5c88bd98-180.svg?fileID=7388822144124034973&guid=5ede1f629a50b6645bb86fdf620fd25b&type=3#img-136b18a2107b0a5690b7a07a5c88bd98-180\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        },
+        {
+            "kind": "",
+            "assetName": "Vector-14",
+            "rootNodeId": "8:14",
+            "contentHash": "b88a2c112462086c",
+            "generated": [
+                "images/img-648f72f106a99065bdafe330ae5001c7-180.svg",
+                "Vector-14.uss",
+                "Vector-14.uxml"
+            ],
+            "tokens": [],
+            "nodes": [
+                {
+                    "figmaNodeId": "8:14",
+                    "cssClass": "",
+                    "styleClass": "",
+                    "doc": "Vector-14",
+                    "path": "1",
+                    "tag": "VisualElement",
+                    "classes": "",
+                    "isText": false,
+                    "shadowFromContent": false,
+                    "noShadowSpread": false,
+                    "layoutMode": "NONE",
+                    "gridChild": false,
+                    "gridAbsolute": false,
+                    "placementOffsetX": 0.0,
+                    "placementOffsetY": 0.0,
+                    "isGroup": false,
+                    "innerW": 0.0,
+                    "innerH": 0.0,
+                    "containerW": 0.0,
+                    "containerH": 0.0,
+                    "containerIdX": "",
+                    "containerIdY": "",
+                    "rotation": 45.00010299682617,
+                    "turnByBox": true,
+                    "turnW": 14.0,
+                    "turnH": 0.0,
+                    "turnFixed": true,
+                    "turnAbove": false,
+                    "opacityHeld": false,
+                    "tint": true,
+                    "mirrored": true,
+                    "turnA": 0.707099974155426,
+                    "turnB": -0.707099974155426,
+                    "turnC": -0.707099974155426,
+                    "turnD": -0.707099974155426,
+                    "paddingOffsetLeft": 0.0,
+                    "paddingOffsetTop": 0.0,
+                    "paddingOffsetRight": 0.0,
+                    "paddingOffsetBottom": 0.0,
+                    "props": [
+                        {
+                            "k": "width",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "height",
+                            "v": "9.9px"
+                        },
+                        {
+                            "k": "-unity-background-image-tint-color",
+                            "v": "#FFF"
+                        },
+                        {
+                            "k": "background-image",
+                            "v": "url(\"project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-648f72f106a99065bdafe330ae5001c7-180.svg?fileID=7388822144124034973&guid=813fbf8e88dc0ae4faea4f8c41fe9f46&type=3#img-648f72f106a99065bdafe330ae5001c7-180\")"
+                        },
+                        {
+                            "k": "-unity-background-scale-mode",
+                            "v": "scale-to-fit"
+                        },
+                        {
+                            "k": "flex-shrink",
+                            "v": "0"
+                        }
+                    ],
+                    "vars": true,
+                    "inst": "",
+                    "selector": "",
+                    "templateNodeId": "",
+                    "carrier": "",
+                    "linkedTemplate": false
+                }
+            ],
+            "components": [],
+            "states": [],
+            "templateNames": [],
+            "classNames": [],
+            "library": [],
+            "links": [],
+            "sheetLinks": [],
+            "keptSheets": [],
+            "libraryVariables": [],
+            "matchedMappings": []
+        }
+    ],
+    "foreign": [],
+    "collections": [],
+    "defaultMode": "",
+    "variables": [],
+    "modeTokens": []
+}

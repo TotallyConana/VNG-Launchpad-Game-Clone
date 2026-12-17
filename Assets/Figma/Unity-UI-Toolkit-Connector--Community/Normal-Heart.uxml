@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Normal-Heart.uss" />
+    <ui:VisualElement style="width: 100px; height: 83px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-a5b4a0b08c66fd3f0fc2540e43ef11db-276.svg?fileID=7388822144124034973&amp;guid=67edd12e9903cc64cadfd41d3c0a0b11&amp;type=3#img-a5b4a0b08c66fd3f0fc2540e43ef11db-276&quot;); -unity-background-scale-mode: scale-to-fit; flex-shrink: 0;" />
+</ui:UXML>

@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Quit-button.uss" />
+    <ui:VisualElement style="width: 60.5px; height: 60.5px; flex-shrink: 0;">
+        <ui:VisualElement style="width: 60.5px; height: 60.5px; -unity-background-image-tint-color: #FFF; position: absolute; left: 0px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-9d327476a51521b6e7a24775e6163968-212.svg?fileID=7388822144124034973&amp;guid=3efa4ea7fba82634e82867d1a1c1cff9&amp;type=3#img-9d327476a51521b6e7a24775e6163968-212&quot;); -unity-background-scale-mode: scale-to-fit;" />
+    </ui:VisualElement>
+</ui:UXML>

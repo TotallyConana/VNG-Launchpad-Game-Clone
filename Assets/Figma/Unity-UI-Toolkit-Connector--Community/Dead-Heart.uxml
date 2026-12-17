@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Dead-Heart.uss" />
+    <ui:VisualElement style="width: 139.778px; height: 105px; flex-shrink: 0;">
+        <ui:VisualElement style="width: 49.829px; height: 83.049px; position: absolute; left: 0px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-e282cdd303d79d7a38f61ec1b31fb71e-231.svg?fileID=7388822144124034973&amp;guid=b5bb3d7e12d929b48b620fc9387a0f63&amp;type=3#img-e282cdd303d79d7a38f61ec1b31fb71e-231&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        <ui:VisualElement style="width: 80.785px; height: 98.356px; position: absolute; left: 59px; top: 7px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-6d7c25e63091203a4d3927c7447687a7-240.svg?fileID=7388822144124034973&amp;guid=8fb9e5a21a9d049448cc218286b98b57&amp;type=3#img-6d7c25e63091203a4d3927c7447687a7-240&quot;); -unity-background-scale-mode: scale-to-fit;" />
+    </ui:VisualElement>
+</ui:UXML>

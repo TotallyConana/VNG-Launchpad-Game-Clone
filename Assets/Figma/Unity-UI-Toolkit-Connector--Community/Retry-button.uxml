@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Retry-button.uss" />
+    <ui:VisualElement style="width: 66px; height: 66px; flex-shrink: 0;">
+        <ui:VisualElement style="width: 66px; height: 66px; -unity-background-image-tint-color: #FFF; position: absolute; left: 0px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-d8396fd6cb9ca2b61138c9d7d38cae71-212.svg?fileID=7388822144124034973&amp;guid=500f7b584a30fa144a440f1660bf51c7&amp;type=3#img-d8396fd6cb9ca2b61138c9d7d38cae71-212&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        <ui:VisualElement style="width: 15px; height: 15px; position: absolute; left: 0px; top: 18px; background-image: url(&quot;project://database/Assets/Figma/Unity-UI-Toolkit-Connector--Community/images/img-6d13b24ebabd17dbc05eecb899bdd42a-200.svg?fileID=7388822144124034973&amp;guid=da0d64aabbf9b154285988835c0e44ca&amp;type=3#img-6d13b24ebabd17dbc05eecb899bdd42a-200&quot;); -unity-background-scale-mode: scale-to-fit;" />
+    </ui:VisualElement>
+</ui:UXML>
