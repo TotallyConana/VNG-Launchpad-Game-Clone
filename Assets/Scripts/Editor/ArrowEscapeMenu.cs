@@ -46,6 +46,7 @@ namespace ArrowEscape.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = controller.backgroundColor;
             controller.cam = cam;
+            if (!cam.TryGetComponent<CameraZoom>(out _)) Undo.AddComponent<CameraZoom>(cam.gameObject).controller = controller;
 
             Selection.activeGameObject = go;
             EditorSceneManager.MarkSceneDirty(go.scene);

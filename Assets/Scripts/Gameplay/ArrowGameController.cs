@@ -28,11 +28,22 @@ namespace ArrowEscape
 
         [Header("Levels")]
         public List<ArrowLevel> levels = new List<ArrowLevel>();
+        [Tooltip("Start with the level assigned to the GridBoard. If it's in Levels, play continues from there; " +
+                 "if not, it's added to the end of the list. Turn off to always start at the first entry of Levels.")]
+        public bool startFromBoardLevel = true;
         public Vector2Int generatedSize = new Vector2Int(8, 11);
         public int randomSeed = 0;
 
         [Header("Rules")]
         [Min(1)] public int lives = 3;
+
+        [Header("Timer")]
+        [Tooltip("Count down while playing. Each mistake costs Mistake Penalty seconds; reaching 0 loses the level.")]
+        public bool useTimer = false;
+        [Tooltip("Seconds available for each level (restarts on every load).")]
+        [Min(1f)] public float timeLimit = 120f;
+        [Tooltip("Seconds taken off the timer when the player taps a blocked arrow.")]
+        [Min(0f)] public float mistakePenalty = 15f;
 
         [Header("Feel")]
         public float escapeSpeed = 12f;
@@ -73,6 +84,7 @@ namespace ArrowEscape
         public UnityEvent onWon;
         public UnityEvent onLost;
         public UnityEvent<string> onWarning;            // empty string = no warning
+        public UnityEvent<float> onTimePenalty;         // seconds removed
 
         // C# events for UI scripts
         public event Action<int> LevelStarted;
@@ -83,6 +95,7 @@ namespace ArrowEscape
         public event Action Won;
         public event Action Lost;
         public event Action<string> WarningChanged;
+        public event Action<float> TimePenalty;
 
         public GameState State { get; private set; }
         public int LevelIndex { get; private set; }
@@ -92,6 +105,12 @@ namespace ArrowEscape
         public int ArrowsLeft => board != null && board.Grid != null ? board.Grid.ArrowCount : 0;
         public string Warning { get; private set; } = "";
         public GridScanner.Report LastScan { get; private set; }
+        /// <summary>Seconds left on the timer (equals <see cref="timeLimit"/> before it starts; unused when the timer is off).</summary>
+        public float TimeLeft { get; private set; }
+        /// <summary>True while the timer is counting down (timer on, level in play, arrows left).</summary>
+        public bool TimerRunning { get; private set; }
+        /// <summary>True if the last loss came from the timer running out rather than lives.</summary>
+        public bool TimedOut { get; private set; }
 
         readonly HashSet<int> _busy = new HashSet<int>();
         bool _warnedNoSoundManager;
@@ -102,8 +121,13 @@ namespace ArrowEscape
             if (board == null) board = FindAnyObjectByType<GridBoard>();
             if (cam == null) cam = Camera.main;
             if (board == null) { Debug.LogError("[ArrowGame] No GridBoard in the scene."); enabled = false; return; }
-            if (levels.Count == 0 && board.level != null) levels.Add(board.level);
-            Load(0);   // first load isn't a player action, so no button sound (the level-start sound still plays)
+            int start = 0;
+            if (board.level != null && (startFromBoardLevel || levels.Count == 0))
+            {
+                start = levels.IndexOf(board.level);
+                if (start < 0) { levels.Add(board.level); start = levels.Count - 1; }
+            }
+            Load(start);   // first load isn't a player action, so no button sound (the level-start sound still plays)
         }
 
         // ------------------------------------------------------------------ public API (hook UI buttons here)
@@ -127,6 +151,9 @@ namespace ArrowEscape
             LevelIndex = Mathf.Max(0, index);
             LivesLeft = lives;
             State = GameState.Playing;
+            TimeLeft = timeLimit;
+            TimerRunning = useTimer;
+            TimedOut = false;
 
             if (LevelIndex < levels.Count && levels[LevelIndex] != null)
                 board.LoadLevel(levels[LevelIndex]);
@@ -176,6 +203,8 @@ namespace ArrowEscape
         void Update()
         {
             if (State != GameState.Playing) return;
+            TickTimer(Time.deltaTime);
+            if (State != GameState.Playing) return;
             if (!TryGetTap(out var screen)) return;
             if (blockTapsOverUI && IsOverUI(screen)) return;
 
@@ -196,6 +225,11 @@ namespace ArrowEscape
                 RaiseLives();
                 PlaySound(arrowBlockedSound, board.CellToWorld(grid.GetHead(id)));
                 ArrowBlocked?.Invoke(); onArrowBlocked?.Invoke();
+                if (TimerRunning && mistakePenalty > 0)
+                {
+                    TimePenalty?.Invoke(mistakePenalty); onTimePenalty?.Invoke(mistakePenalty);
+                    TickTimer(mistakePenalty);
+                }
                 view.StartCoroutine(view.Bump(steps, bumpSpeed, blockedColor, () =>
                 {
                     _busy.Remove(id);
@@ -211,6 +245,7 @@ namespace ArrowEscape
             _busy.Add(id);
             grid.RemoveArrow(id);
             board.ForgetView(id);
+            if (grid.ArrowCount == 0) TimerRunning = false;   // board cleared: the timer stops even while the last arrow flies out
             RaiseArrows();
             PlaySound(arrowEscapedSound, headWorld);
             ArrowEscaped?.Invoke(); onArrowEscaped?.Invoke();
@@ -222,9 +257,21 @@ namespace ArrowEscape
             }));
         }
 
+        /// <summary>Takes <paramref name="seconds"/> off the timer; at 0 the level is lost.</summary>
+        void TickTimer(float seconds)
+        {
+            if (!TimerRunning) return;
+            TimeLeft = Mathf.Max(0f, TimeLeft - seconds);
+            if (TimeLeft > 0f) return;
+            TimerRunning = false;
+            TimedOut = true;
+            if (State == GameState.Playing) SetState(GameState.Lost);
+        }
+
         void SetState(GameState s)
         {
             State = s;
+            if (s != GameState.Playing) TimerRunning = false;
             if (s == GameState.Won) { PlaySound(wonSound); Won?.Invoke(); onWon?.Invoke(); }
             if (s == GameState.Lost) { PlaySound(lostSound); Lost?.Invoke(); onLost?.Invoke(); }
         }

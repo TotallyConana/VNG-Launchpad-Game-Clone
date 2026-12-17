@@ -31,6 +31,12 @@ The controller sends **C# events** (`LevelStarted`, `LivesChanged`, `ArrowsChang
 | `LivesDisplay` | your lives container | one `Image` per life, plus full and empty sprites (or tint/hide). A lost life gets a small punch animation. |
 | `ResultPanel` | an **always-active** parent, such as the Canvas | A **Victory** panel (Continue, Retry, Quit) and a **Failure** panel (Skip, Retry, Quit). Each panel has a `Root` (a child to show or hide) and an optional `CanvasGroup` for fading. Quit loads `Quit Scene Name` if set; otherwise it raises `On Quit`, and with no listeners it closes the app (or stops Play mode). The script never touches your texts. |
 
+**Which level plays:** with `Start From Board Level` on (the default), Play starts with the level assigned to the `GridBoard`. If that asset is in the controller's `Levels` list, Continue and Skip carry on from there. If it isn't, it's added to the end of the list first.
+
+**Timer:** tick `Use Timer` on the controller to give each level `Time Limit` seconds, counted from when it loads. Each wrong tap also takes `Mistake Penalty` seconds off (15 by default). At 0 the level is lost exactly as when you run out of lives (`Lost`/`onLost`, failure panel), and `TimedOut` is true. Clearing the board stops the timer. To show it, put a TMP text in the HUD's `Timer Text`, using `{0}` for m:ss or `{1}` for seconds. `TimePenalty`/`onTimePenalty` fire on each penalty if you want feedback.
+
+**Zoom:** add `CameraZoom` to the camera. The scroll wheel zooms in toward the cursor, up to `Max Zoom` (2x). Scrolling out eases the camera back to its home view, which it reaches exactly at 1x. Home is the camera as the controller fitted it when the level loaded. `Smooth Time` sets how soft the movement feels.
+
 **Hint** flips one free arrow to its inverted colour and back (`hintPulses`, default 3, each lasting `hintPulseDuration`). **Outline:** tick `Outline` on the `GridBoard` and set its colour and width. It applies the next time a level loads.
 
 All three find the controller automatically if you leave the field empty. A tap that lands on UI doesn't reach the board, because `blockTapsOverUI` raycasts through the EventSystem. The camera keeps room for your bars at the top and bottom through `topScreenMargin` and `bottomScreenMargin`.

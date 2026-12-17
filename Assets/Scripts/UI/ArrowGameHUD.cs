@@ -21,6 +21,10 @@ namespace ArrowEscape.UI
         public TMP_Text arrowsText;
         [Tooltip("{0} = lives left, {1} = max lives")]
         public TMP_Text livesText;
+        [Tooltip("{0} = time left as m:ss, {1} = whole seconds left")]
+        public TMP_Text timerText;
+        [Tooltip("Optional object shown only when the controller's timer is on (e.g. the timer's background).")]
+        public GameObject timerRoot;
 
         [Tooltip("Shown when the loaded level can't be fully cleared (editor/debug aid).")]
         public TMP_Text warningText;
@@ -39,7 +43,8 @@ namespace ArrowEscape.UI
         public float hintCooldown = 0f;
 
         float _hintReadyAt;
-        string _levelTemplate, _arrowsTemplate, _livesTemplate;
+        string _levelTemplate, _arrowsTemplate, _livesTemplate, _timerTemplate;
+        int _shownSeconds = -1;
 
         void Awake()
         {
@@ -47,6 +52,7 @@ namespace ArrowEscape.UI
             _levelTemplate = levelText ? levelText.text : null;
             _arrowsTemplate = arrowsText ? arrowsText.text : null;
             _livesTemplate = livesText ? livesText.text : null;
+            _timerTemplate = timerText ? timerText.text : null;
         }
 
         /// <summary>Fills {0}, {1}… in the template; a template without placeholders shows just the first value.</summary>
@@ -92,6 +98,7 @@ namespace ArrowEscape.UI
 
         void Update()
         {
+            UpdateTimer();
             if (controller != null && hintButton && hintCooldown > 0)
                 hintButton.interactable = controller.State == ArrowGameController.GameState.Playing && Time.time >= _hintReadyAt;
         }
@@ -104,6 +111,29 @@ namespace ArrowEscape.UI
             OnArrowsChanged(controller.ArrowsLeft, controller.ArrowsAtStart);
             OnLivesChanged(controller.LivesLeft, controller.lives);
             OnWarning(controller.Warning);
+            _shownSeconds = -1;
+            UpdateTimer();
+        }
+
+        // Never hide this HUD's own object or a parent of it, or Update would stop running.
+        void SetActiveSafe(GameObject go, bool on)
+        {
+            if (go == null || go.activeSelf == on || go == gameObject || transform.IsChildOf(go.transform)) return;
+            go.SetActive(on);
+        }
+
+        void UpdateTimer()
+        {
+            if (controller == null) return;
+            bool on = controller.useTimer;
+            SetActiveSafe(timerRoot, on);
+            if (!timerText) return;
+            SetActiveSafe(timerText.gameObject, on);
+            if (!on) return;
+            int secs = Mathf.CeilToInt(controller.TimeLeft);
+            if (secs == _shownSeconds) return;
+            _shownSeconds = secs;
+            Fill(timerText, _timerTemplate, $"{secs / 60}:{secs % 60:00}", secs);
         }
 
         void OnHint()

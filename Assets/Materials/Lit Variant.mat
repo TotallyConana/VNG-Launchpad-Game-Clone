@@ -41,8 +41,8 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.8632076, g: 0.98493665, b: 1, a: 1}
-    - _Color: {r: 0.8632076, g: 0.98493665, b: 1, a: 1}
+    - _BaseColor: {r: 0.7490196, g: 1, b: 0.9333003, a: 1}
+    - _Color: {r: 0.7490196, g: 1, b: 0.9333003, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &924693917947932009
