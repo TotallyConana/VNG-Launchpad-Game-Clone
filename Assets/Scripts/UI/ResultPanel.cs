@@ -8,7 +8,9 @@ using UnityEngine.UI;
 namespace ArrowEscape.UI
 {
     /// <summary>
-    /// End-of-level screens: a Victory panel (Continue / Retry / Quit) and a Failure panel (Skip / Retry / Quit).
+    /// End-of-level screens: a Victory panel (Continue / Retry / Quit), a Failure panel (Skip / Retry / Quit) for running
+    /// out of lives, and a Time Out panel (Skip / Retry / Quit) for running out of time. With no Time Out root assigned,
+    /// a time-out shows the Failure panel instead.
     /// Put this script on an always-active object (e.g. the Canvas) and point each panel's Root at a CHILD object.
     /// Both panels start hidden; the matching one fades in (through its optional CanvasGroup) when the level ends,
     /// and both hide again when a level starts. The texts on the panels are yours: this script never changes them.
@@ -46,6 +48,15 @@ namespace ArrowEscape.UI
         public Button failureRetryButton;
         public Button failureQuitButton;
 
+        [Header("Time Out (timer reached 0)")]
+        [Tooltip("Leave Root empty to show the Failure panel on a time-out.")]
+        public Panel timeOut = new Panel();
+        [Tooltip("Skips to the next level.")]
+        public Button timeOutSkipButton;
+        [Tooltip("Replays the level.")]
+        public Button timeOutRetryButton;
+        public Button timeOutQuitButton;
+
         [Header("Quit")]
         [Tooltip("Scene to load on Quit (e.g. your main menu). Leave empty to use On Quit, or to close the app when On Quit has no listeners.")]
         public string quitSceneName = "";
@@ -56,6 +67,7 @@ namespace ArrowEscape.UI
             if (controller == null) controller = FindAnyObjectByType<ArrowGameController>();
             Validate(victory, "Victory");
             Validate(failure, "Failure");
+            if (timeOut.root != null) Validate(timeOut, "Time Out");
             HideAll();
         }
 
@@ -78,6 +90,9 @@ namespace ArrowEscape.UI
             Bind(failureRetryButton, controller.Restart);
             Bind(victoryQuitButton, Quit);
             Bind(failureQuitButton, Quit);
+            Bind(timeOutSkipButton, controller.NextLevel);
+            Bind(timeOutRetryButton, controller.Restart);
+            Bind(timeOutQuitButton, Quit);
         }
 
         void OnDisable()
@@ -92,23 +107,28 @@ namespace ArrowEscape.UI
             Unbind(failureRetryButton, controller.Restart);
             Unbind(victoryQuitButton, Quit);
             Unbind(failureQuitButton, Quit);
+            Unbind(timeOutSkipButton, controller.NextLevel);
+            Unbind(timeOutRetryButton, controller.Restart);
+            Unbind(timeOutQuitButton, Quit);
         }
 
         static void Bind(Button b, UnityAction a) { if (b) b.onClick.AddListener(a); }
         static void Unbind(Button b, UnityAction a) { if (b) b.onClick.RemoveListener(a); }
 
         void OnWon() => Show(victory);
-        void OnLost() => Show(failure);
+        void OnLost() => Show(controller.TimedOut && timeOut.root != null ? timeOut : failure);
         void OnLevelStarted(int _) => HideAll();
 
         public void ShowVictory() => Show(victory);
         public void ShowFailure() => Show(failure);
+        public void ShowTimeOut() => Show(timeOut.root != null ? timeOut : failure);
 
         public void HideAll()
         {
             StopAllCoroutines();
             SetVisible(victory, false);
             SetVisible(failure, false);
+            SetVisible(timeOut, false);
         }
 
         /// <summary>Quit button: plays the button sound, raises On Quit, then loads Quit Scene Name or closes the app.</summary>
