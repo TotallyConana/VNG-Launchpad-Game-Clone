@@ -5,25 +5,22 @@ using UnityEngine.UI;
 namespace ArrowEscape.UI
 {
     /// <summary>
-    /// Top-bar HUD: level / arrows / lives text, warning text, and the Hint / Restart / Skip buttons.
-    /// Every reference is optional, so wire only what your layout has. Text uses string.Format patterns.
+    /// Top-bar HUD: level / arrows / lives numbers, warning text, and the Hint / Restart / Skip buttons.
+    /// Every reference is optional, so wire only what your layout has.
+    /// Number texts use what you typed in the TMP component as the template: write e.g. "Level {0}" there and
+    /// {0} is filled in at runtime. Text without any {n} placeholder is replaced by the number alone.
     /// </summary>
     public class ArrowGameHUD : MonoBehaviour
     {
         public ArrowGameController controller;
 
-        [Header("Texts (optional)")]
-        public TMP_Text levelText;
+        [Header("Number texts (optional; the text you write is the template)")]
         [Tooltip("{0} = level number")]
-        public string levelFormat = "Level {0}";
-
-        public TMP_Text arrowsText;
+        public TMP_Text levelText;
         [Tooltip("{0} = arrows left, {1} = arrows at start, {2} = arrows cleared")]
-        public string arrowsFormat = "{0}";
-
-        public TMP_Text livesText;
+        public TMP_Text arrowsText;
         [Tooltip("{0} = lives left, {1} = max lives")]
-        public string livesFormat = "{0}/{1}";
+        public TMP_Text livesText;
 
         [Tooltip("Shown when the loaded level can't be fully cleared (editor/debug aid).")]
         public TMP_Text warningText;
@@ -42,10 +39,23 @@ namespace ArrowEscape.UI
         public float hintCooldown = 0f;
 
         float _hintReadyAt;
+        string _levelTemplate, _arrowsTemplate, _livesTemplate;
 
         void Awake()
         {
-            if (controller == null) controller = FindFirstObjectByType<ArrowGameController>();
+            if (controller == null) controller = FindAnyObjectByType<ArrowGameController>();
+            _levelTemplate = levelText ? levelText.text : null;
+            _arrowsTemplate = arrowsText ? arrowsText.text : null;
+            _livesTemplate = livesText ? livesText.text : null;
+        }
+
+        /// <summary>Fills {0}, {1}… in the template; a template without placeholders shows just the first value.</summary>
+        static void Fill(TMP_Text text, string template, params object[] values)
+        {
+            if (!text) return;
+            if (string.IsNullOrEmpty(template) || template.IndexOf('{') < 0) { text.text = values[0].ToString(); return; }
+            try { text.text = string.Format(template, values); }
+            catch (System.FormatException) { text.text = values[0].ToString(); }
         }
 
         void OnEnable()
@@ -104,19 +114,19 @@ namespace ArrowEscape.UI
 
         void OnLevelStarted(int level)
         {
-            if (levelText) levelText.text = string.Format(levelFormat, level);
+            Fill(levelText, _levelTemplate, level);
             SetButtons(true);
         }
 
         void OnArrowsChanged(int left, int start)
         {
-            if (arrowsText) arrowsText.text = string.Format(arrowsFormat, left, start, start - left);
+            Fill(arrowsText, _arrowsTemplate, left, start, start - left);
             if (progressFill) progressFill.fillAmount = start > 0 ? (start - left) / (float)start : 0f;
         }
 
         void OnLivesChanged(int left, int max)
         {
-            if (livesText) livesText.text = string.Format(livesFormat, left, max);
+            Fill(livesText, _livesTemplate, left, max);
         }
 
         void OnWarning(string warning)

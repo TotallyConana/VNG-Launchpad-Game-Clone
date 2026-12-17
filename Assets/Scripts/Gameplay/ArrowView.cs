@@ -19,7 +19,10 @@ namespace ArrowEscape
         LineRenderer _line;
         Transform _head;
         MeshRenderer _headRenderer;
+        LineRenderer _outlineLine;   // optional, drawn behind the body
+        Transform _outlineHead;
         Color _color;
+        Coroutine _colorFx;
         float _offset;           // distance travelled along the track (grid steps × cellSize)
         float _bodyLength;       // (Length-1) * cellSize
         readonly List<Vector2> _track = new List<Vector2>();
@@ -43,28 +46,56 @@ namespace ArrowEscape
             ArrowSpline.StepLengths(_track, _trackSteps);
             _bodyLength = (data.Length - 1) * board.cellSize;
 
-            _line = gameObject.AddComponent<LineRenderer>();
-            _line.useWorldSpace = true;
-            _line.sharedMaterial = GridBoard.SharedMaterial;
-            _line.widthMultiplier = board.lineWidth * board.cellSize;
-            _line.numCapVertices = 6;
-            _line.numCornerVertices = 4;
-            _line.alignment = LineAlignment.TransformZ;
-            _line.sortingOrder = 10;
-            _line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            _line.receiveShadows = false;
+            _line = CreateLine(gameObject, board.lineWidth * board.cellSize, 10);
+            _headRenderer = CreateHead("Head", HeadMesh(), 11);
+            _head = _headRenderer.transform;
 
-            var head = new GameObject("Head", typeof(MeshFilter), typeof(MeshRenderer));
-            head.transform.SetParent(transform, false);
-            head.GetComponent<MeshFilter>().sharedMesh = HeadMesh();
-            _headRenderer = head.GetComponent<MeshRenderer>();
-            _headRenderer.sharedMaterial = GridBoard.SharedMaterial;
-            _headRenderer.sortingOrder = 11;
-            _head = head.transform;
-            _head.localScale = Vector3.one * board.cellSize;
+            // Outline: a wider line and a grown head in the outline colour, one sorting step below the body.
+            // All outlines sit below all bodies, so neighbouring arrows never get an outline drawn over them.
+            if (board.outline && board.outlineWidth > 0)
+            {
+                var lineObj = new GameObject("Outline");
+                lineObj.transform.SetParent(transform, false);
+                _outlineLine = CreateLine(lineObj, (board.lineWidth + 2 * board.outlineWidth) * board.cellSize, 9);
+                _outlineLine.startColor = _outlineLine.endColor = board.outlineColor;
+                var headR = CreateHead("OutlineHead", OutlineHeadMesh(board.outlineWidth), 9);
+                var mpb = new MaterialPropertyBlock();
+                mpb.SetColor("_Color", board.outlineColor);
+                headR.SetPropertyBlock(mpb);
+                _outlineHead = headR.transform;
+            }
 
             SetColor(color);
             SetOffset(0);
+        }
+
+        static LineRenderer CreateLine(GameObject go, float width, int order)
+        {
+            var line = go.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.sharedMaterial = GridBoard.SharedMaterial;
+            line.widthMultiplier = width;
+            line.numCapVertices = 6;
+            line.numCornerVertices = 4;
+            line.alignment = LineAlignment.TransformZ;
+            line.sortingOrder = order;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            return line;
+        }
+
+        MeshRenderer CreateHead(string name, Mesh mesh, int order)
+        {
+            var head = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+            head.transform.SetParent(transform, false);
+            head.transform.localScale = Vector3.one * _board.cellSize;
+            head.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var r = head.GetComponent<MeshRenderer>();
+            r.sharedMaterial = GridBoard.SharedMaterial;
+            r.sortingOrder = order;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            return r;
         }
 
         public void SetColor(Color c)
@@ -100,12 +131,66 @@ namespace ArrowEscape
             var tangent = ArrowSpline.EndTangent(_smooth);
             _head.position = new Vector3(tip.x, tip.y, 0);
             _head.rotation = Quaternion.Euler(0, 0, GridDirections.Angle(tangent));
+
+            if (_outlineLine != null)
+            {
+                _outlineLine.positionCount = _positions.Length;
+                _outlineLine.SetPositions(_positions);
+                _outlineHead.SetPositionAndRotation(_head.position, _head.rotation);
+            }
+        }
+
+        // ------------------------------------------------------------------ colour effects
+
+        /// <summary>Tints the arrow with <paramref name="c"/> and fades back (used to show the blocker).</summary>
+        public void Flash(Color c, float duration) => PlayColorFx(Pulse(c, duration));
+
+        /// <summary>Hint: flips the arrow to its inverted colour and back, <paramref name="count"/> times.</summary>
+        public void HintPulse(int count, float pulseDuration) => PlayColorFx(InvertPulse(count, pulseDuration));
+
+        /// <summary>Stops any running colour effect and restores the arrow's own colour.</summary>
+        public void StopColorFx()
+        {
+            if (_colorFx != null) StopCoroutine(_colorFx);
+            _colorFx = null;
+            SetColor(_color);
+        }
+
+        void PlayColorFx(IEnumerator routine)
+        {
+            StopColorFx();
+            _colorFx = StartCoroutine(RunColorFx(routine));
+        }
+
+        IEnumerator RunColorFx(IEnumerator routine)
+        {
+            yield return routine;
+            _colorFx = null;
+        }
+
+        public static Color Invert(Color c) => new Color(1f - c.r, 1f - c.g, 1f - c.b, c.a);
+
+        IEnumerator InvertPulse(int count, float pulseDuration)
+        {
+            var inverted = Invert(_color);
+            pulseDuration = Mathf.Max(0.02f, pulseDuration);
+            for (int i = 0; i < count; i++)
+            {
+                for (float t = 0; t < pulseDuration; t += Time.deltaTime)
+                {
+                    // 0 -> 1 -> 0 over one pulse
+                    SetColor(Color.Lerp(_color, inverted, Mathf.Sin(Mathf.PI * t / pulseDuration)));
+                    yield return null;
+                }
+                SetColor(_color);
+            }
         }
 
         /// <summary>Slides the arrow off the board, then calls <paramref name="onDone"/>.</summary>
         public IEnumerator Escape(float speed, float acceleration, Action onDone)
         {
             IsAnimating = true;
+            StopColorFx();
             float travel = (_board.Width + _board.Height + 2) * _board.cellSize + _bodyLength;
             float v = speed * _board.cellSize;
             while (_offset < travel)
@@ -122,6 +207,7 @@ namespace ArrowEscape
         public IEnumerator Bump(int stepsToBlocker, float speed, Color flash, Action onDone)
         {
             IsAnimating = true;
+            StopColorFx();
             float reach = (stepsToBlocker - 1 + 0.3f) * _board.cellSize;
             float duration = Mathf.Max(0.08f, reach / (speed * _board.cellSize));
             for (float t = 0; t < duration; t += Time.deltaTime) { SetOffset(Mathf.Lerp(0, reach, EaseOut(t / duration))); yield return null; }
@@ -133,7 +219,7 @@ namespace ArrowEscape
             onDone?.Invoke();
         }
 
-        /// <summary>Briefly tints the arrow (used for hints and to show the blocker).</summary>
+        /// <summary>Briefly tints the arrow and fades back to its own colour.</summary>
         public IEnumerator Pulse(Color c, float duration)
         {
             for (float t = 0; t < duration; t += Time.deltaTime)
@@ -156,6 +242,26 @@ namespace ArrowEscape
             s_headMesh.colors = new[] { Color.white, Color.white, Color.white };
             s_headMesh.triangles = new[] { 0, 1, 2 };
             return s_headMesh;
+        }
+
+        static readonly Dictionary<float, Mesh> s_outlineHeads = new Dictionary<float, Mesh>();
+
+        /// <summary>The head triangle grown by <paramref name="width"/> (cells) on every side: scaled about its incentre.</summary>
+        static Mesh OutlineHeadMesh(float width)
+        {
+            if (s_outlineHeads.TryGetValue(width, out var cached) && cached != null) return cached;
+            var v = HeadMesh().vertices;
+            float a = Vector3.Distance(v[1], v[2]), b = Vector3.Distance(v[0], v[2]), c = Vector3.Distance(v[0], v[1]);
+            var incentre = (a * v[0] + b * v[1] + c * v[2]) / (a + b + c);
+            float s = (a + b + c) / 2f;
+            float inradius = Mathf.Sqrt(s * (s - a) * (s - b) * (s - c)) / s;
+            float k = 1f + width / inradius;
+            var mesh = new Mesh { name = "ArrowHeadOutline" };
+            mesh.vertices = new[] { incentre + (v[0] - incentre) * k, incentre + (v[1] - incentre) * k, incentre + (v[2] - incentre) * k };
+            mesh.colors = new[] { Color.white, Color.white, Color.white };
+            mesh.triangles = new[] { 0, 1, 2 };
+            s_outlineHeads[width] = mesh;
+            return mesh;
         }
     }
 }

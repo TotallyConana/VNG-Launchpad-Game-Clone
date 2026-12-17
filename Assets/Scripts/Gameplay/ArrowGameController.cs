@@ -39,7 +39,10 @@ namespace ArrowEscape
         public float escapeAcceleration = 60f;
         public float bumpSpeed = 14f;
         public Color blockedColor = new Color(0.95f, 0.25f, 0.25f);
-        public Color hintColor = new Color(1f, 0.85f, 0.2f);
+        [Tooltip("Hint: how many times the arrow flips to its inverted colour.")]
+        [Min(1)] public int hintPulses = 3;
+        [Tooltip("Seconds per hint pulse (colour -> inverted -> colour).")]
+        [Min(0.05f)] public float hintPulseDuration = 0.35f;
 
         [Header("Camera")]
         public bool fitCamera = true;
@@ -96,7 +99,7 @@ namespace ArrowEscape
 
         void Start()
         {
-            if (board == null) board = FindFirstObjectByType<GridBoard>();
+            if (board == null) board = FindAnyObjectByType<GridBoard>();
             if (cam == null) cam = Camera.main;
             if (board == null) { Debug.LogError("[ArrowGame] No GridBoard in the scene."); enabled = false; return; }
             if (levels.Count == 0 && board.level != null) levels.Add(board.level);
@@ -114,6 +117,9 @@ namespace ArrowEscape
         public void Restart() { PlaySound(buttonSound); Load(LevelIndex); }
         public void NextLevel() { PlaySound(buttonSound); Load(LevelIndex + 1); }
         public void PreviousLevel() { PlaySound(buttonSound); Load(LevelIndex - 1); }
+
+        /// <summary>Plays the shared button sound (for buttons that don't call a controller method, e.g. Quit).</summary>
+        public void PlayButtonSound() => PlaySound(buttonSound);
 
         void Load(int index)
         {
@@ -153,7 +159,7 @@ namespace ArrowEscape
             {
                 if (_busy.Contains(id)) continue;
                 var v = board.GetView(id);
-                if (v != null) { v.StartCoroutine(v.Pulse(hintColor, 0.8f)); return true; }
+                if (v != null) { v.HintPulse(hintPulses, hintPulseDuration); return true; }
             }
             return false;
         }
@@ -196,7 +202,7 @@ namespace ArrowEscape
                     if (LivesLeft <= 0 && State == GameState.Playing) SetState(GameState.Lost);
                 }));
                 var bv = blocker != id ? board.GetView(blocker) : null;
-                if (bv != null && !_busy.Contains(blocker)) bv.StartCoroutine(bv.Pulse(blockedColor, 0.5f));
+                if (bv != null && !_busy.Contains(blocker)) bv.Flash(blockedColor, 0.5f);
                 return;
             }
 

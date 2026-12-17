@@ -37,6 +37,12 @@ namespace ArrowEscape
             new Color(0.16f, 0.68f, 0.50f), new Color(0.95f, 0.65f, 0.18f), new Color(0.58f, 0.38f, 0.80f),
         };
 
+        [Header("Outline (applied when a level loads)")]
+        public bool outline = false;
+        public Color outlineColor = Color.black;
+        [Tooltip("Outline thickness on each side, in cells.")]
+        [Range(0.005f, 0.2f)] public float outlineWidth = 0.03f;
+
         public ArrowGrid Grid { get; private set; }
         public int Width => Grid != null ? Grid.Width : level != null ? level.width : 1;
         public int Height => Grid != null ? Grid.Height : level != null ? level.height : 1;

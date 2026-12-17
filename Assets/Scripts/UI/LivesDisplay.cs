@@ -30,7 +30,7 @@ namespace ArrowEscape.UI
 
         void Awake()
         {
-            if (controller == null) controller = FindFirstObjectByType<ArrowGameController>();
+            if (controller == null) controller = FindAnyObjectByType<ArrowGameController>();
         }
 
         void OnEnable()

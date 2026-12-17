@@ -27,9 +27,11 @@ The controller sends **C# events** (`LevelStarted`, `LivesChanged`, `ArrowsChang
 
 | Script | Put it on | Wire |
 |---|---|---|
-| `ArrowGameHUD` | anything in your Canvas | TMP texts for level, arrows and lives (with format strings), the warning text, a progress `Image` (Filled), and the Hint, Restart and Skip buttons. Every field is optional. |
+| `ArrowGameHUD` | anything in your Canvas | TMP texts for level, arrows and lives (the text you type is the template: `Level {0}`, `{0}/{1}`; with no placeholder it shows just the number), the warning text, a progress `Image` (Filled), and the Hint, Restart and Skip buttons. Every field is optional. |
 | `LivesDisplay` | your lives container | one `Image` per life, plus full and empty sprites (or tint/hide). A lost life gets a small punch animation. |
-| `ResultPanel` | an **always-active** parent, such as the Canvas | `Panel Root` (a child to show or hide), optional `CanvasGroup` for fading, title and detail texts, and Continue (next level or retry) and Restart buttons. Set `Show On` to Won, Lost or Both. Use two of these if you want separate win and lose screens. |
+| `ResultPanel` | an **always-active** parent, such as the Canvas | A **Victory** panel (Continue, Retry, Quit) and a **Failure** panel (Skip, Retry, Quit). Each panel has a `Root` (a child to show or hide) and an optional `CanvasGroup` for fading. Quit loads `Quit Scene Name` if set; otherwise it raises `On Quit`, and with no listeners it closes the app (or stops Play mode). The script never touches your texts. |
+
+**Hint** flips one free arrow to its inverted colour and back (`hintPulses`, default 3, each lasting `hintPulseDuration`). **Outline:** tick `Outline` on the `GridBoard` and set its colour and width. It applies the next time a level loads.
 
 All three find the controller automatically if you leave the field empty. A tap that lands on UI doesn't reach the board, because `blockTapsOverUI` raycasts through the EventSystem. The camera keeps room for your bars at the top and bottom through `topScreenMargin` and `bottomScreenMargin`.
 
