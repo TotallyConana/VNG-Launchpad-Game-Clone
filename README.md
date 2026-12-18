@@ -3,6 +3,7 @@ Em chọn game Maze Out vì các asset của có art style khá là đơn giản
 Ngoài ra, các cơ chế của game khá dễ hiểu và đơn giản cho người chơi mới, không cần tutorial phức tạp hay giải thích từng chi tiết, mà vẫn còn nhiều khoảng trống để có thể sáng tạo thêm các cơ chế/ứng dụng mới để tăng độ khó/độ đa dạng của các cơ chế game.
 
 2.  Bạn làm được gì, chưa làm được gì?
+
 Pros:
 Theo brief được gửi, project hiện đã có đầy đủ 5 level với độ khó tăng dần, cùng với tool trong Unity để mình place và edit level theo ý muốn cũng như tool để giải puzzle nhanh nhất có thể và check xem puzzle có giải được không (có khả thi hay không).
 Project có một phần UI và SFX góp phần cho dự án "đẹp mắt" hơn một chút
