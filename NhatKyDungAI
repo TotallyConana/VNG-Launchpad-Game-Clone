@@ -1,0 +1,5 @@
+| Việc                                              | Công cụ          | AI làm gì               | Bạn phải sửa gì
+| Viết tool để tạo ra grid, đặt arrow               | Claude Opus 5.5  | Viết script và compile  | Assign các reference cần thiết trong inspector, report lại cho Claude các lỗi nhỏ và thay đổi theo ý kiến cá nhân
+| Viết tool để check puzzle có giải được hay không  | Claude Opus 5.5  | Viết script và compile  | Test tool để kiểm tra tool có hoạt động đúng như các luật đặt arrow Claude đã nhận được
+| Viết tool để wire các variable trong gridtool     | Claude Opus 5.5  | Viết script và compile  | Assign các reference và gameobject cần thiết trong inspector, tạo ra các sprite 2D/UI trong Figma và import vào Unity để wire vào script, tìm SFX cho project.
+  vào các yếu tố UI, SFX                            |                  |                         |
