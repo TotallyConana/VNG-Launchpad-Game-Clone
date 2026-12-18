@@ -28,12 +28,19 @@ The controller sends **C# events** (`LevelStarted`, `LivesChanged`, `ArrowsChang
 | Script | Put it on | Wire |
 |---|---|---|
 | `ArrowGameHUD` | anything in your Canvas | TMP texts for level, arrows and lives (the text you type is the template: `Level {0}`, `{0}/{1}`; with no placeholder it shows just the number), the warning text, a progress `Image` (Filled), and the Hint, Restart and Skip buttons. Every field is optional. |
+| `ReversalsDisplay` | your reversals container | one `Image` per reversal, plus full and empty sprites (or tint/hide). Icons beyond the board's `Max Reversals` are hidden. |
+| `TutorialPanel` | any always-active object (e.g. the Canvas) | `Panel` = your tutorial panel's root, with an optional `Canvas Group` for fading. The panel shows when the scene starts and closes on a left-click or tap, after `Min Show Time`. While it's open the game is paused (`Pause Time` stops the timer and the spawner) and arrow taps and the reverse key are ignored, so the closing click never hits an arrow. Other options: `Show Only Once` (remembered per scene), `Close Sound`, and the `onShown` / `onClosed` events. |
+| `DebugButtons` | any object | `Win Button`, `Lose Button`, and optionally `Time Out Button`. Each ends the level at once with the same panel, sounds and events as a real win, loss or time-out. With `Editor And Dev Builds Only`, the buttons hide in release builds. The controller methods are `ForceWin()`, `ForceLose()` and `ForceTimeOut()`. |
 | `LivesDisplay` | your lives container | one `Image` per life, plus full and empty sprites (or tint/hide). A lost life gets a small punch animation. |
 | `ResultPanel` | an **always-active** parent, such as the Canvas | A **Victory** panel (Continue, Retry, Quit), a **Failure** panel (Skip, Retry, Quit) and an optional **Time Out** panel (Skip, Retry, Quit). Each panel has a `Root` (a child to show or hide) and an optional `CanvasGroup` for fading. Quit loads `Quit Scene Name` if set; otherwise it raises `On Quit`, and with no listeners it closes the app (or stops Play mode). The script never touches your texts. |
+
+**Continue / Skip:** these play the next entry in the controller's `Levels` list. When the list runs out, they load the next level scene (`Load Next Scene When List Ends`). That's `Next Scene Name` if you set it. Otherwise it's the current scene's name with its number + 1 ("Level 1" → "Level 2"), or, for a name without a number, the next scene in the Scene List. After the last level scene, `After Last Level Scene` (e.g. "Main Menu") loads; if that's empty, play continues with generated levels. **Every scene you want to load must be in Build Profiles > Scene List**, or the Console shows a warning and a generated level plays instead. The HUD's level number comes from the scene name ("Level 3" → 3), or from `First Level Number` if you set it.
 
 **Which level plays:** with `Start From Board Level` on (the default), Play starts with the level assigned to the `GridBoard`. If that asset is in the controller's `Levels` list, Continue and Skip carry on from there. If it isn't, it's added to the end of the list first.
 
 **Timer:** tick `Use Timer` on the controller to give each level `Time Limit` seconds, counted from when it loads. Each wrong tap also takes `Mistake Penalty` seconds off (15 by default). At 0 the level is lost (`Lost`/`onLost`, with `TimedOut` true), and the `ResultPanel` shows its **Time Out** panel, or the Failure panel if Time Out has no root. Clearing the board stops the timer. To show the timer, add `TimerDisplay` to a TextMeshPro object; it writes M:SS itself and hides when the timer is off. `TimePenalty`/`onTimePenalty` fire on each penalty if you want feedback.
+
+**Pan:** add `CameraPan` to the camera and hold the right mouse button to drag the view around. Set `Bounds Object` to your background plane, quad or sprite: its Renderer bounds (or Collider bounds, if it has no renderer) form the area the camera can never show past. `Edge Padding` shrinks that area. If the view is bigger than the area on one axis, it stays centred on that axis. This uses a custom clamp rather than a Cinemachine 2D Confiner, because the controller and `CameraZoom` set the camera directly and a Cinemachine Brain would overwrite them. With `CameraZoom` on the same camera, zooming stays inside the same bounds, and scrolling all the way out still returns to the fitted view.
 
 **Zoom:** add `CameraZoom` to the camera. The scroll wheel zooms in toward the cursor, up to `Max Zoom` (2x). Scrolling out eases the camera back to its home view, which it reaches exactly at 1x. Home is the camera as the controller fitted it when the level loaded. `Smooth Time` sets how soft the movement feels.
 
@@ -56,6 +63,26 @@ The project settings hold:
 - how strongly the generator favours diagonals (`generatedDiagonalChance`)
 
 The editor's **Generate Solvable** button follows the level's own checkbox.
+
+## Reversing arrows (in play)
+Press **E** with the cursor over an arrow to flip it end to end. Its tip moves to its old tail cell and points the way the body leads out of that cell. The key is `Reverse Key` on the controller, and `Allow Reversing` turns the feature off.
+- **Limit:** `Max Reversals` on the **GridBoard** (default 3, 0 = never). The count resets each time a level loads. Once none are left, E does nothing.
+- **Refused reversals:** if the reversal would leave the board impossible to clear, it doesn't happen. The arrow stays where it is and flips to its inverted colour 3 times (`Reverse Warning Pulses` / `Reverse Warning Pulse Duration`). A refused reversal costs no life, no time and no reversal.
+- **Sounds:** `Reverse Sound` plays on a reversal, and `Reverse Warning Sound` plays on a refusal. Either can be left empty for silence.
+- **Showing the count as icons:** add `ReversalsDisplay`, which works like `LivesDisplay`. It takes one `Image` per reversal, plus a full sprite and an empty sprite (or tint/hide). A used reversal switches to empty with a small punch.
+- **Showing the count as text:** `ArrowGameHUD` has a `Reversals Text`. Type `{0}` for the reversals left and `{1}` for the max, e.g. `Reverse: {0}/{1}`.
+- **Hooks:** the C# events `ArrowReversed(id)`, `ReverseRefused(id)` and `ReversalsChanged(left, max)`, plus the UnityEvents `onArrowReversed`, `onReverseRefused` and `onReversalsChanged`. A UI button can call `ReverseArrow(id)` or `ReverseArrowAt(cell)`.
+
+## Spawning arrows (in play)
+Add `ArrowSpawner` to any GameObject in a scene that should have it (e.g. Level 5). Every `Interval` seconds (default 8) it adds one random arrow to the board.
+- **Valid arrows only:** each arrow is drawn with the same placer as the level tools, so it fits in empty cells and follows every placement rule (neighbours, no overlap, no self-crossing, turn limits, diagonals only if the level allows them). Its length is random between `Min Length` and `Max Length` (2–8), and shorter when space is tight. It's only placed if the board can still be cleared afterwards.
+- **On hold:** if nothing fits, the spawn waits and rechecks every `Retry Interval` until something fits; the next countdown starts only after it spawns. It also waits while an arrow is flying out.
+- **Winning:** nothing spawns once the board is empty, so clearing every arrow (spawned ones included) still wins. The HUD's arrow count grows with each spawn.
+- **Look and sound:** new arrows take a palette colour and fade in over `Fade In Duration`. The spawner's `Spawn Sound` plays at the new arrow's tip on each spawn.
+- **Hooks:** `onSpawned` / `onSpawnHeld` on the spawner, `ArrowSpawned(id)` / `onArrowSpawned` on the controller. `TimeUntilSpawn` and `OnHold` are there for a countdown display.
+
+## Colours
+Arrows store a `colorSlot`, which is an index into the GridBoard's `Palette` (slot 0 is the first colour), so an arrow keeps its colour when others are added or removed. In the GridBoard inspector, **Paint Colour** picks the slot for new arrows. Press **C** over an arrow in the Scene view to apply it. Arrows with slot -1 use their old automatic colour. Generated levels pick a random slot for each arrow.
 
 ## Level editor (select the GridBoard, then click **Place Arrows**)
 - **Drag** from an empty cell to draw. Release to commit. The first cell is the tail and the last cell is the tip.

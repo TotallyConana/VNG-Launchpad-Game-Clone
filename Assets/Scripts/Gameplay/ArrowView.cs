@@ -21,6 +21,8 @@ namespace ArrowEscape
         MeshRenderer _headRenderer;
         LineRenderer _outlineLine;   // optional, drawn behind the body
         Transform _outlineHead;
+        MeshRenderer _outlineHeadRenderer;
+        Color _outlineColor;
         Color _color;
         Coroutine _colorFx;
         float _offset;           // distance travelled along the track (grid steps × cellSize)
@@ -57,12 +59,14 @@ namespace ArrowEscape
                 var lineObj = new GameObject("Outline");
                 lineObj.transform.SetParent(transform, false);
                 _outlineLine = CreateLine(lineObj, (board.lineWidth + 2 * board.outlineWidth) * board.cellSize, 9);
+                _outlineColor = board.outlineColor;
                 _outlineLine.startColor = _outlineLine.endColor = board.outlineColor;
                 var headR = CreateHead("OutlineHead", OutlineHeadMesh(board.outlineWidth), 9);
                 var mpb = new MaterialPropertyBlock();
                 mpb.SetColor("_Color", board.outlineColor);
                 headR.SetPropertyBlock(mpb);
                 _outlineHead = headR.transform;
+                _outlineHeadRenderer = headR;
             }
 
             SetColor(color);
@@ -148,12 +152,43 @@ namespace ArrowEscape
         /// <summary>Hint: flips the arrow to its inverted colour and back, <paramref name="count"/> times.</summary>
         public void HintPulse(int count, float pulseDuration) => PlayColorFx(InvertPulse(count, pulseDuration));
 
+        /// <summary>Fades the arrow (and its outline) in from transparent, e.g. when it spawns during play.</summary>
+        public void FadeIn(float duration) => PlayColorFx(FadeInRoutine(duration));
+
         /// <summary>Stops any running colour effect and restores the arrow's own colour.</summary>
         public void StopColorFx()
         {
             if (_colorFx != null) StopCoroutine(_colorFx);
             _colorFx = null;
             SetColor(_color);
+            SetOutlineAlpha(1f);
+        }
+
+        void SetOutlineAlpha(float a)
+        {
+            if (_outlineLine == null) return;
+            var c = _outlineColor;
+            c.a *= a;
+            _outlineLine.startColor = _outlineLine.endColor = c;
+            var mpb = new MaterialPropertyBlock();
+            mpb.SetColor("_Color", c);
+            _outlineHeadRenderer.SetPropertyBlock(mpb);
+        }
+
+        IEnumerator FadeInRoutine(float duration)
+        {
+            duration = Mathf.Max(0.01f, duration);
+            for (float t = 0; t < duration; t += Time.deltaTime)
+            {
+                float a = t / duration;
+                var c = _color;
+                c.a *= a;
+                SetColor(c);
+                SetOutlineAlpha(a);
+                yield return null;
+            }
+            SetColor(_color);
+            SetOutlineAlpha(1f);
         }
 
         void PlayColorFx(IEnumerator routine)

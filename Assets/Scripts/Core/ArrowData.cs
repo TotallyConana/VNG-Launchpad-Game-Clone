@@ -17,7 +17,10 @@ namespace ArrowEscape
         [Tooltip("Cells from tail (first) to head/tip (last).")]
         public List<Vector2Int> cells = new List<Vector2Int>();
 
-        [Tooltip("Optional colour. Alpha 0 = use the board palette.")]
+        [Tooltip("Palette slot (0 = first board palette colour). -1 = automatic colour.")]
+        public int colorSlot = -1;
+
+        [Tooltip("Legacy custom colour, used only when Color Slot is -1. Alpha 0 = automatic palette colour.")]
         public Color color = new Color(0, 0, 0, 0);
 
         public ArrowData() { }
@@ -55,7 +58,7 @@ namespace ArrowEscape
             return i < 0 ? -1 : cells.Count - 1 - i;
         }
 
-        public ArrowData Clone() => new ArrowData(cells, color);
+        public ArrowData Clone() => new ArrowData(cells, color) { colorSlot = colorSlot };
 
         public override string ToString() => $"Arrow(len {Length}, head {Head} facing {Facing})";
     }

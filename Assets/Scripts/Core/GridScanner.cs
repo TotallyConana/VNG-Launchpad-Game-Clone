@@ -31,8 +31,12 @@ namespace ArrowEscape
             public List<int> SolutionOrder = new List<int>();
             /// <summary>Arrows that can escape right now (useful for hints).</summary>
             public List<int> FreeNow = new List<int>();
-            /// <summary>Arrows that can never escape.</summary>
+            /// <summary>Arrows that can never escape (every reason below, plus arrows waiting on those).</summary>
             public List<int> Stuck = new List<int>();
+            /// <summary>Arrows that are part of a dependency cycle (arrows waiting on each other).</summary>
+            public List<int> StuckInCycle = new List<int>();
+            /// <summary>Stuck only because an arrow it waits on is stuck (fixing that one frees it).</summary>
+            public List<int> WaitingOnStuck = new List<int>();
             /// <summary>Arrows whose own body sits in front of their head.</summary>
             public List<int> SelfBlocked = new List<int>();
             /// <summary>Cycles of arrows waiting on each other (e.g. two arrows pointing at each other).</summary>
@@ -46,13 +50,14 @@ namespace ArrowEscape
                 sb.AppendLine(IsSolvable
                     ? $"SOLVABLE - {SolutionOrder.Count} arrows, {FreeNow.Count} free at start."
                     : $"NOT SOLVABLE - {Stuck.Count} arrow(s) can never escape.");
+                if (StuckInCycle.Count > 0)
+                    sb.AppendLine("  Stuck in a cycle: " + string.Join(", ", StuckInCycle.Select(i => "#" + i)));
                 foreach (var d in Deadlocks)
                     sb.AppendLine((d.IsHeadOn ? "  Head-on: " : "  Deadlock cycle: ") + string.Join(" -> ", d.Cycle.Select(i => "#" + i)) + " -> #" + d.Cycle[0]);
                 foreach (var s in SelfBlocked)
                     sb.AppendLine($"  #{s} is blocked by its own body.");
-                var downstream = Stuck.Where(s => !SelfBlocked.Contains(s) && !Deadlocks.Any(d => d.Cycle.Contains(s))).ToList();
-                if (downstream.Count > 0)
-                    sb.AppendLine("  Stuck behind the above: " + string.Join(", ", downstream.Select(i => "#" + i)));
+                if (WaitingOnStuck.Count > 0)
+                    sb.AppendLine("  Waiting on the above: " + string.Join(", ", WaitingOnStuck.Select(i => "#" + i)));
                 if (IsSolvable && SolutionOrder.Count > 0)
                     sb.AppendLine("  Order: " + string.Join(", ", SolutionOrder.Select(i => "#" + i)));
                 return sb.ToString().TrimEnd();
@@ -75,7 +80,7 @@ namespace ArrowEscape
                 waitsOn[id] = new HashSet<int>(tmp);
                 foreach (var b in tmp) blocks[b].Add(id);
                 remaining[id] = tmp.Count;
-                if (self) { selfBlocked.Add(id); report.SelfBlocked.Add(id); }
+                if (self) { report.SelfBlocked.Add(id); selfBlocked.Add(id); }
             }
 
             // Kahn's algorithm: repeatedly remove arrows with no blockers left.
@@ -95,7 +100,13 @@ namespace ArrowEscape
 
             report.Stuck = ids.Where(i => !removed.Contains(i)).ToList();
             report.IsSolvable = report.Stuck.Count == 0;
-            if (!report.IsSolvable) FindDeadlocks(grid, report);
+            if (!report.IsSolvable)
+            {
+                FindDeadlocks(grid, report);
+                report.StuckInCycle.Sort();
+                var root = new HashSet<int>(report.StuckInCycle.Concat(report.SelfBlocked));
+                report.WaitingOnStuck = report.Stuck.Where(i => !root.Contains(i)).ToList();
+            }
             return report;
         }
 
@@ -136,6 +147,7 @@ namespace ArrowEscape
 
             foreach (var scc in sccs)
             {
+                foreach (var v in scc) report.StuckInCycle.Add(v);
                 var cycle = ExtractCycle(scc, report.BlockedBy);
                 var d = new Deadlock { Cycle = cycle };
                 if (cycle.Count == 2)

@@ -106,6 +106,8 @@ namespace ArrowEscape
             return idB;
         }
 
+        // ------------------------------------------------------------------ rays
+
         /// <summary>Cells from the one in front of the head up to the board edge, in travel order.</summary>
         public IEnumerable<Vector2Int> CellsInFront(int id)
         {
@@ -189,6 +191,18 @@ namespace ArrowEscape
             return PlacementResult.Ok;
         }
 
+        /// <summary>
+        /// Flips an arrow end to end: its tail cell becomes the tip, pointing the way the first segment leads out of it.
+        /// The cells don't change, so the board stays valid (the placement rules read the same both ways).
+        /// </summary>
+        public bool ReverseArrow(int id)
+        {
+            if (!_arrows.TryGetValue(id, out var a)) return false;
+            a.cells.Reverse();
+            for (int i = 0; i < a.cells.Count; i++) _cellIndex[Index(a.cells[i])] = i;
+            return true;
+        }
+
         public bool RemoveArrow(int id)
         {
             if (!_arrows.TryGetValue(id, out var a)) return false;
@@ -202,6 +216,7 @@ namespace ArrowEscape
         {
             foreach (var id in new List<int>(_arrows.Keys)) RemoveArrow(id);
         }
+
 
         void InsertUnchecked(int id, ArrowData arrow)
         {

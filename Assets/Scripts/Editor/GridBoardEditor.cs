@@ -16,11 +16,14 @@ namespace ArrowEscape.EditorTools
     ///   R over an arrow                reverse it (tail becomes tip)
     ///   Esc                            cancel the arrow in progress
     /// Every point goes through <see cref="ArrowPlacer"/>, so rules A-D are enforced exactly as at runtime.
+    ///
+    ///   C over an arrow                give it the Paint Colour
     /// </summary>
     [CustomEditor(typeof(GridBoard))]
     public class GridBoardEditor : Editor
     {
         static bool s_placing;
+        static int s_paintSlot;
         static readonly List<Vector2Int> s_points = new List<Vector2Int>();
         static bool s_dragging, s_dragMoved;
         static string s_status = "";
@@ -60,23 +63,16 @@ namespace ArrowEscape.EditorTools
                 bool diag = EditorGUILayout.Toggle(new GUIContent("Allow Diagonals", "45-degree steps for this level's arrows."), Level.allowDiagonals);
                 if (diag != Level.allowDiagonals) SetDiagonals(diag);
 
-                var col = GUI.backgroundColor;
-                GUI.backgroundColor = s_placing ? new Color(0.5f, 1f, 0.6f) : col;
-                if (GUILayout.Button(s_placing ? "Placing Arrows (click to stop)" : "Place Arrows", GUILayout.Height(28)))
-                {
-                    s_placing = !s_placing;
-                    s_points.Clear();
-                    if (s_placing) Tools.current = Tool.None;
-                    SceneView.RepaintAll();
-                }
-                GUI.backgroundColor = col;
+                PaintColorPicker();
+
+                PlaceArrowsButton();
 
                 if (s_placing)
                     EditorGUILayout.HelpBox(
                         "Drag from an empty cell to draw, release to commit.\n" +
                         "Or click cells one by one; click the tip again / Enter to commit.\n" +
                         "Right-click or Backspace: remove tip. Right-click arrow: delete.\n" +
-                        "R over an arrow: reverse it. Esc: cancel." +
+                        "R over an arrow: reverse it. C: give it the Paint Colour. Esc: cancel." +
                         (Level.allowDiagonals ? "\nDiagonals on: drag through cell centres for 45-degree steps." : ""), MessageType.None);
 
                 EditorGUILayout.BeginHorizontal();
@@ -108,7 +104,6 @@ namespace ArrowEscape.EditorTools
                 using (new EditorGUI.DisabledScope(Application.isPlaying))
                     if (GUILayout.Button("Remove Invalid Arrows")) RemoveInvalid(valid);
             }
-
             if (!string.IsNullOrEmpty(s_status)) EditorGUILayout.HelpBox(s_status, MessageType.None);
             if (s_report != null)
                 EditorGUILayout.HelpBox(s_report.Summary(), s_report.IsSolvable ? MessageType.Info : MessageType.Error);
@@ -177,6 +172,8 @@ namespace ArrowEscape.EditorTools
                     else if (e.keyCode == KeyCode.Backspace) { placer.RemoveLast(); Store(placer); e.Use(); }
                     else if (e.keyCode == KeyCode.R && hasCell && grid.GetArrowAt(cell) != ArrowGrid.Empty)
                     { ReverseArrow(idToIndex[grid.GetArrowAt(cell)]); e.Use(); }
+                    else if (e.keyCode == KeyCode.C && hasCell && grid.GetArrowAt(cell) != ArrowGrid.Empty)
+                    { RecolourArrow(idToIndex[grid.GetArrowAt(cell)]); e.Use(); }
                     break;
 
                 case EventType.MouseMove:
@@ -197,7 +194,7 @@ namespace ArrowEscape.EditorTools
                 Handles.DrawLine(b.CellToWorld(new Vector2(-0.5f, y - 0.5f)), b.CellToWorld(new Vector2(grid.Width - 0.5f, y - 0.5f)));
 
             var stuck = s_report != null ? new HashSet<int>(s_report.Stuck) : new HashSet<int>();
-            var cycle = s_report != null ? new HashSet<int>(s_report.Deadlocks.SelectMany(d => d.Cycle).Concat(s_report.SelfBlocked)) : new HashSet<int>();
+            var cycle = s_report != null ? new HashSet<int>(s_report.StuckInCycle.Concat(s_report.SelfBlocked)) : new HashSet<int>();
 
             foreach (var id in grid.ArrowIds)
             {
@@ -301,6 +298,7 @@ namespace ArrowEscape.EditorTools
             Report(r);
             if (r != PlacementResult.Ok) return;
             Undo.RecordObject(Level, "Place Arrow");
+            arrow.colorSlot = s_paintSlot;
             Level.arrows.Add(arrow);
             s_points.Clear();
             s_status = $"Placed arrow (len {arrow.Length}, {arrow.Facing})";
@@ -327,6 +325,14 @@ namespace ArrowEscape.EditorTools
             Changed();
         }
 
+        void RecolourArrow(int index)
+        {
+            Undo.RecordObject(Level, "Recolour Arrow");
+            Level.arrows[index].colorSlot = s_paintSlot;
+            s_status = $"Arrow set to colour {s_paintSlot + 1}";
+            Changed();
+        }
+
         void ReverseArrow(int index)
         {
             Undo.RecordObject(Level, "Reverse Arrow");
@@ -350,8 +356,10 @@ namespace ArrowEscape.EditorTools
         void Generate()
         {
             Undo.RecordObject(Level, "Generate Level");
-            var grid = LevelGenerator.Generate(LevelGenerator.Settings.Default(Level.width, Level.height, s_genSeed,
-                Level.allowDiagonals, ArrowEscapeSettings.Instance.generatedDiagonalChance));
+            var settings = LevelGenerator.Settings.Default(Level.width, Level.height, s_genSeed,
+                Level.allowDiagonals, ArrowEscapeSettings.Instance.generatedDiagonalChance);
+            settings.colorSlots = Board.palette != null && Board.palette.Length > 0 ? Board.palette.Length : 1;
+            var grid = LevelGenerator.Generate(settings);
             Level.CopyFrom(grid);
             s_status = $"Generated {Level.arrows.Count} arrows (seed {s_genSeed})";
             s_genSeed++;
@@ -407,6 +415,44 @@ namespace ArrowEscape.EditorTools
             }
             s_points.Clear();
             Changed();
+        }
+
+        // ================================================================== paint colour / placing toggle
+
+        void PlaceArrowsButton()
+        {
+            var col = GUI.backgroundColor;
+            GUI.backgroundColor = s_placing ? new Color(0.5f, 1f, 0.6f) : col;
+            if (GUILayout.Button(s_placing ? "Placing Arrows (click to stop)" : "Place Arrows", GUILayout.Height(28)))
+            {
+                s_placing = !s_placing;
+                s_points.Clear();
+                if (s_placing) Tools.current = Tool.None;
+                SceneView.RepaintAll();
+            }
+            GUI.backgroundColor = col;
+        }
+
+        void PaintColorPicker()
+        {
+            var palette = Board.palette;
+            if (palette == null || palette.Length == 0)
+            {
+                EditorGUILayout.HelpBox("Add colours to the board's Palette to paint arrows.", MessageType.Warning);
+                return;
+            }
+            s_paintSlot = Mathf.Clamp(s_paintSlot, 0, palette.Length - 1);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.PrefixLabel(new GUIContent("Paint Colour", "Colour for new arrows. C over an arrow applies it."));
+            var bg = GUI.backgroundColor;
+            for (int i = 0; i < palette.Length; i++)
+            {
+                GUI.backgroundColor = palette[i];
+                if (GUILayout.Toggle(s_paintSlot == i, (i + 1).ToString(), "Button", GUILayout.Width(28), GUILayout.Height(20)))
+                    s_paintSlot = i;
+            }
+            GUI.backgroundColor = bg;
+            EditorGUILayout.EndHorizontal();
         }
 
         bool MouseCell(Event e, out Vector2Int cell)

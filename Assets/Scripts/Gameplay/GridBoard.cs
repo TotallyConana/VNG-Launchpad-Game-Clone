@@ -26,6 +26,10 @@ namespace ArrowEscape
         [Header("Layout")]
         [Min(0.1f)] public float cellSize = 1f;
 
+        [Header("Rules")]
+        [Tooltip("How many times the player may reverse an arrow on this board per level (0 = never).")]
+        [Min(0)] public int maxReversals = 3;
+
         [Header("Look")]
         public ArrowCurveStyle curveStyle = ArrowCurveStyle.RoundedCorners;
         [Range(0.05f, 0.5f)] public float lineWidth = 0.16f;
@@ -81,8 +85,15 @@ namespace ArrowEscape
 
         public Bounds WorldBounds => new Bounds(transform.position, new Vector3(Width * cellSize, Height * cellSize, 0f));
 
+        /// <summary>Arrow colour: its palette slot; with no slot (-1), its legacy custom colour or an automatic palette colour.</summary>
         public Color ColorFor(int id, ArrowData data) =>
-            data.color.a > 0 ? data.color : palette != null && palette.Length > 0 ? palette[Mathf.Abs(id) % palette.Length] : Color.black;
+            data.colorSlot >= 0 ? ColorForSlot(data.colorSlot)
+            : data.color.a > 0 ? data.color
+            : ColorForSlot(Mathf.Abs(id));
+
+        /// <summary>Palette colour for a slot (wraps around if the palette is shorter).</summary>
+        public Color ColorForSlot(int slot) =>
+            palette != null && palette.Length > 0 ? palette[Mathf.Abs(slot) % palette.Length] : Color.black;
 
         // ------------------------------------------------------------------ build
 
@@ -104,6 +115,20 @@ namespace ArrowEscape
         public ArrowView GetView(int id) => _views.TryGetValue(id, out var v) ? v : null;
 
         public void ForgetView(int id) => _views.Remove(id);
+
+        /// <summary>Rebuilds an arrow's view from the grid (e.g. after it was reversed). Returns the new view.</summary>
+        public ArrowView RefreshView(int id)
+        {
+            if (_views.TryGetValue(id, out var old) && old != null)
+            {
+                if (Application.isPlaying) Destroy(old.gameObject); else DestroyImmediate(old.gameObject);
+            }
+            _views.Remove(id);
+            if (Grid == null || !Grid.HasArrow(id)) return null;
+            EnsureRoot();
+            CreateView(id);
+            return _views[id];
+        }
 
         public void ClearViews()
         {

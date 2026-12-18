@@ -7,6 +7,7 @@ namespace ArrowEscape
     /// Random level generator that only ever produces solvable boards: every arrow is drawn with
     /// <see cref="ArrowPlacer"/> (so the placement rules hold) and kept only if <see cref="GridScanner"/> still says
     /// the board can be cleared.
+    /// Every arrow gets a random palette colour slot (0..colorSlots-1).
     /// </summary>
     public static class LevelGenerator
     {
@@ -21,12 +22,14 @@ namespace ArrowEscape
             public bool allowDiagonals;
             /// <summary>With diagonals: chance a walk starts diagonal / prefers a 45-degree turn over 90.</summary>
             [Range(0, 1)] public float diagonalChance;
+            /// <summary>Number of palette colour slots to pick arrow colours from.</summary>
+            public int colorSlots;
 
             public static Settings Default(int w, int h, int seed, bool allowDiagonals = false, float diagonalChance = 0.35f) => new Settings
             {
                 width = w, height = h, minLength = 2, maxLength = 7,
                 turnChance = 0.35f, targetFill = 0.85f, seed = seed,
-                allowDiagonals = allowDiagonals, diagonalChance = diagonalChance,
+                allowDiagonals = allowDiagonals, diagonalChance = diagonalChance, colorSlots = 6,
             };
 
             /// <summary>Defaults with the diagonal options taken from <see cref="ArrowEscapeSettings"/>.</summary>
@@ -63,11 +66,54 @@ namespace ArrowEscape
                     if (!Walk(placer, start, len, s, rng) || placer.Length < s.minLength) { placer.Cancel(); continue; }
 
                     if (placer.Commit(out int id) != PlacementResult.Ok) { placer.Cancel(); continue; }
+                    grid.GetArrow(id).colorSlot = rng.Next(Mathf.Max(1, s.colorSlots));
                     if (!GridScanner.Scan(grid).IsSolvable) { grid.RemoveArrow(id); continue; }
                     used += grid.GetArrow(id).Length;
                 }
             }
             return grid;
+        }
+
+        /// <summary>
+        /// Adds one random arrow to an existing board (e.g. spawning during play). Starts are tried from shuffled free
+        /// cells; each arrow is drawn with <see cref="ArrowPlacer"/> (all placement rules), aims for a random length in
+        /// [minLength, maxLength] but is kept at any length >= minLength the free space allows, and is kept only if the
+        /// board can still be cleared. Returns false, changing nothing, when no such arrow fits right now.
+        /// </summary>
+        /// <param name="colorSlots">Palette slots to pick the arrow's colour from.</param>
+        /// <param name="attempts">Maximum start cells to try.</param>
+        public static bool TryAddRandomArrow(ArrowGrid grid, int minLength, int maxLength, int colorSlots,
+                                             System.Random rng, int attempts, out int id, float turnChance = 0.35f, float diagonalChance = 0.35f)
+        {
+            id = ArrowGrid.Empty;
+            minLength = Mathf.Max(ArrowData.MinLength, minLength);
+            maxLength = Mathf.Max(minLength, maxLength);
+            var free = new List<Vector2Int>();
+            for (int y = 0; y < grid.Height; y++)
+                for (int x = 0; x < grid.Width; x++)
+                    if (grid.IsFree(new Vector2Int(x, y))) free.Add(new Vector2Int(x, y));
+            if (free.Count < minLength) return false;
+            Shuffle(free, rng);
+
+            var s = new Settings
+            {
+                width = grid.Width, height = grid.Height, minLength = minLength, maxLength = maxLength,
+                turnChance = turnChance, allowDiagonals = grid.AllowDiagonals, diagonalChance = diagonalChance, colorSlots = colorSlots,
+            };
+            var placer = new ArrowPlacer(grid);
+            int tries = 0;
+            foreach (var start in free)
+            {
+                if (tries++ >= attempts) break;
+                int len = rng.Next(minLength, maxLength + 1);
+                if (!Walk(placer, start, len, s, rng) || placer.Length < minLength) { placer.Cancel(); continue; }
+                if (placer.Commit(out int newId) != PlacementResult.Ok) { placer.Cancel(); continue; }
+                if (!GridScanner.Scan(grid).IsSolvable) { grid.RemoveArrow(newId); continue; }
+                grid.GetArrow(newId).colorSlot = rng.Next(Mathf.Max(1, colorSlots));
+                id = newId;
+                return true;
+            }
+            return false;
         }
 
         static bool Walk(ArrowPlacer placer, Vector2Int start, int length, Settings s, System.Random rng)

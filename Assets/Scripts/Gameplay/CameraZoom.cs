@@ -12,7 +12,8 @@ namespace ArrowEscape
     /// Scrolling in zooms toward the point under the cursor, up to <see cref="maxZoom"/>.
     /// Scrolling out zooms back and, at the same time, pulls the camera back toward its home view, so at 1x zoom
     /// it is exactly where it started. Home is the camera as set up in the scene, or as the controller fitted it
-    /// to the board when the level loaded. The view never leaves the home view's area.
+    /// to the board when the level loaded. The view never leaves the home view's area, or, with a
+    /// <see cref="CameraPan"/> on the camera, the pan bounds.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public class CameraZoom : MonoBehaviour
@@ -30,6 +31,7 @@ namespace ArrowEscape
         public bool ignoreOverUI = true;
 
         Camera _cam;
+        CameraPan _pan;
         Vector3 _homePos;
         float _homeSize;
         float _zoom = 1f;          // target zoom factor (1 = home)
@@ -41,6 +43,7 @@ namespace ArrowEscape
         void Awake()
         {
             _cam = GetComponent<Camera>();
+            TryGetComponent(out _pan);
             if (controller == null) controller = FindAnyObjectByType<ArrowGameController>();
         }
 
@@ -67,6 +70,14 @@ namespace ArrowEscape
         {
             _zoom = 1f;
             _targetPos = _homePos;
+        }
+
+        /// <summary>Moves the camera (and its zoom target) by a world offset; used by <see cref="CameraPan"/>.</summary>
+        public void Pan(Vector3 delta)
+        {
+            delta.z = 0f;
+            transform.position += delta;
+            _targetPos = ClampView(_targetPos + delta, _homeSize / _zoom);
         }
 
         void Update()
@@ -116,12 +127,21 @@ namespace ArrowEscape
             }
 
             _zoom = newZoom;
-            _targetPos = ClampToHome(pos, _homeSize / newZoom);
+            _targetPos = ClampView(pos, _homeSize / newZoom);
         }
 
-        /// <summary>Keeps the zoomed view inside the home view's rectangle.</summary>
-        Vector3 ClampToHome(Vector3 pos, float size)
+        /// <summary>
+        /// With a <see cref="CameraPan"/> that has bounds, keeps the view inside those bounds.
+        /// Otherwise keeps the zoomed view inside the home view's rectangle.
+        /// </summary>
+        Vector3 ClampView(Vector3 pos, float size)
         {
+            if (_pan != null && _pan.isActiveAndEnabled && _pan.TryGetBounds(out var b))
+            {
+                pos = _pan.ClampToBounds(pos, size, b);
+                pos.z = _homePos.z;
+                return pos;
+            }
             float maxY = Mathf.Max(0f, _homeSize - size);
             float maxX = maxY * _cam.aspect;
             pos.x = Mathf.Clamp(pos.x, _homePos.x - maxX, _homePos.x + maxX);

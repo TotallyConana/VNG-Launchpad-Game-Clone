@@ -21,6 +21,8 @@ namespace ArrowEscape.UI
         public TMP_Text arrowsText;
         [Tooltip("{0} = lives left, {1} = max lives")]
         public TMP_Text livesText;
+        [Tooltip("{0} = reversals left, {1} = max per level")]
+        public TMP_Text reversalsText;
 
         [Tooltip("Shown when the loaded level can't be fully cleared (editor/debug aid).")]
         public TMP_Text warningText;
@@ -39,7 +41,7 @@ namespace ArrowEscape.UI
         public float hintCooldown = 0f;
 
         float _hintReadyAt;
-        string _levelTemplate, _arrowsTemplate, _livesTemplate;
+        string _levelTemplate, _arrowsTemplate, _livesTemplate, _reversalsTemplate;
 
         void Awake()
         {
@@ -47,6 +49,7 @@ namespace ArrowEscape.UI
             _levelTemplate = levelText ? levelText.text : null;
             _arrowsTemplate = arrowsText ? arrowsText.text : null;
             _livesTemplate = livesText ? livesText.text : null;
+            _reversalsTemplate = reversalsText ? reversalsText.text : null;
         }
 
         /// <summary>Fills {0}, {1}… in the template; a template without placeholders shows just the first value.</summary>
@@ -64,6 +67,7 @@ namespace ArrowEscape.UI
             controller.LevelStarted += OnLevelStarted;
             controller.ArrowsChanged += OnArrowsChanged;
             controller.LivesChanged += OnLivesChanged;
+            controller.ReversalsChanged += OnReversalsChanged;
             controller.WarningChanged += OnWarning;
             controller.Won += OnEnded;
             controller.Lost += OnEnded;
@@ -81,6 +85,7 @@ namespace ArrowEscape.UI
             controller.LevelStarted -= OnLevelStarted;
             controller.ArrowsChanged -= OnArrowsChanged;
             controller.LivesChanged -= OnLivesChanged;
+            controller.ReversalsChanged -= OnReversalsChanged;
             controller.WarningChanged -= OnWarning;
             controller.Won -= OnEnded;
             controller.Lost -= OnEnded;
@@ -103,6 +108,7 @@ namespace ArrowEscape.UI
             OnLevelStarted(controller.LevelNumber);
             OnArrowsChanged(controller.ArrowsLeft, controller.ArrowsAtStart);
             OnLivesChanged(controller.LivesLeft, controller.lives);
+            OnReversalsChanged(controller.ReversalsLeft, controller.MaxReversals);
             OnWarning(controller.Warning);
         }
 
@@ -128,6 +134,8 @@ namespace ArrowEscape.UI
         {
             Fill(livesText, _livesTemplate, left, max);
         }
+
+        void OnReversalsChanged(int left, int max) => Fill(reversalsText, _reversalsTemplate, left, max);
 
         void OnWarning(string warning)
         {
